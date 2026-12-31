@@ -2,7 +2,7 @@
 
 Biologically inspired, **zero-backprop**, **zero-LLM** language experiments in C++17 using real Leaky Integrate-and-Fire (LIF) spiking neurons, local synaptic plasticity (3-factor R-STDP & predictive coding), and survival-driven Speaker–Listener evolution.
 
-> **Core rule:** No Transformers, no PyTorch, no autograd, no backprop, no hardcoded NLP stopword/grammar rules, no fake spike telemetry, and strict zero-overlap Train / Held-Out evaluation. See [`SCIENTIFIC_INTEGRITY.md`](SCIENTIFIC_INTEGRITY.md).
+> **Core rule:** No Transformers, no PyTorch, no autograd, no backprop, no hardcoded NLP stopword/grammar rules, no fake spike telemetry, and strict zero-overlap Train / Held-Out evaluation.
 
 ---
 
@@ -53,7 +53,6 @@ yemek sol yakın kaç       -> yeşil güney yakın böyle      -> su güney yak
 ```text
 plastic-lang/
 ├── ARCHITECTURE.md            # Technical summary of all three architectures
-├── SCIENTIFIC_INTEGRITY.md    # Strict anti-fake-metric / zero-backprop rules
 ├── Makefile                   # Build targets for macOS / Linux
 ├── src/
 │   ├── dendritic/             # DendriticLang v7 episodic baseline
