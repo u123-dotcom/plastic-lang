@@ -1,0 +1,18 @@
+# Build artifacts
+/build/
+/dendritic
+/pccortex
+/survival_lang
+/survivallang_v3
+*.o
+*.out
+
+# Large binary model checkpoints (exceed GitHub 100 MB limit; reproduce via kaggle/)
+*.pcx*
+*.dlx*
+
+# OS & Python cache
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo

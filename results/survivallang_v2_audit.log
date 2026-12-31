@@ -1,0 +1,79 @@
+=== KAGGLE HARDWARE CHECK (SURVIVALLANG v2 — 16-AGENT EVOLVING TRIBE) ===
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+NUMA node0 CPU(s):                       0-3
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       941Mi        26Gi       1.3Mi       4.6Gi        30Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  180K   20G   1% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+Found PCX4 model: ['/kaggle/input/notebooks/u123dotcom/pccortex-turkish-v4-cpu/pccortex_v4.pcx4']
+Found PCX4 header: ['/kaggle/input/notebooks/u123dotcom/pccortex-turkish-v4-cpu/pccortex_v4.hpp']
+Compiled /tmp/survivallang_v2 cleanly!
+=========================================================================
+  SURVIVALLANG v2 — 16-AGENT EVOLVING TRIBE (STRICT 4/4 SELECTION)
+  (4-Slot 1,536 Worlds | 1,024 Turkish Words | 16512 Real LIF Neurons)
+  (ZERO Backprop | ZERO Q->A Pairs | Clarity-Gated PCX4 Ears | OpenMP=4)
+=========================================================================
+[Loaded] /kaggle/input/notebooks/u123dotcom/pccortex-turkish-v4-cpu/pccortex_v4.pcx4 (V=49152 | N_SEM=512)
+[Lexicon] 26 target words checked -> missing=0
+  [Tribe Ear slot 0] clear words (cos>=0.50) = 513 / 1024
+  [Tribe Ear slot 1] clear words (cos>=0.50) = 183 / 1024
+  [Tribe Ear slot 2] clear words (cos>=0.50) = 558 / 1024
+  [Tribe Ear slot 3] clear words (cos>=0.50) = 350 / 1024
+[World Split] Total=1536 | Train=1152 | Zero-Overlap Held-Out=384
+
+[Audit 1] Zero-Drive 50 ticks (16512 LIF neurons): 0 spikes [PASS]
+
+=== EXPERIMENT 1: SAF ORTAYA CIKIS (16 Agents, 40 gen x 16,000 ep = 640,000 ep) ===
+  [Gen  0] Train: 4/4=  0.1% >=3/4=  1.4% Slot= 16.7% | Held-Out(384): 4/4=  0.0% >=3/4=  1.8% Slot= 16.7% | elapsed=1.3s
+  [Gen 10] Train: 4/4=  0.1% >=3/4=  2.3% Slot= 20.1% | Held-Out(384): 4/4=  0.0% >=3/4=  1.8% Slot= 19.7% | elapsed=4.1s
+  [Gen 20] Train: 4/4=  0.3% >=3/4=  3.9% Slot= 29.4% | Held-Out(384): 4/4=  0.0% >=3/4=  4.7% Slot= 29.4% | elapsed=7.1s
+  [Gen 30] Train: 4/4=  0.2% >=3/4=  4.8% Slot= 33.9% | Held-Out(384): 4/4=  0.3% >=3/4=  4.4% Slot= 33.0% | elapsed=10.0s
+  [Gen 40] Train: 4/4=  0.3% >=3/4=  6.9% Slot= 38.2% | Held-Out(384): 4/4=  0.3% >=3/4=  7.0% Slot= 38.0% | elapsed=13.1s
+  [Order Sensitivity Held-Out(384)] Normal 4/4=0.3% vs Reversed(w3 w2 w1 w0) 4/4=0.0% | LIF spikes=29557294
+  [10 Verbatim Emergent 4-Word Utterances on UNSEEN Held-Out Situations]:
+    yemek sol yakın kaç        -> aralık geleneksel ülke yaparak     -> sığınak geri uzak yardım (0/4)
+    yemek doğu uzak gel         -> üzere gören new tek                -> ateş ileri sessiz gel       (1/4)
+    su kuzey acil gel            -> üzere durum japon tek               -> ateş ileri sessiz gel       (1/4)
+    tehlike ileri büyük gel    -> aralık edildi york yaparak          -> tehlike güney büyük yardım (2/4)
+    sürü sol küçük gel      -> metin durum japon başkanı          -> yemek sağ yakın bekle      (0/4)
+    sürü doğu sessiz bekle    -> metin durum japon başkanı          -> yemek sağ yakın bekle      (1/4)
+    ateş güney yakın yardım  -> aralık edildi york yaparak          -> tehlike güney büyük yardım (2/4)
+    fırtına geri uzak yardım  -> aralık edildi sahibi yaparak        -> sığınak geri uzak yardım (3/4)
+    yaralı sağ acil yardım    -> metin edildi york başkanı          -> tehlike güney büyük yardım (1/4)
+    yaralı batı büyük kaç   -> aralık fransanın sahibi yaparak    -> sığınak geri uzak kaç    (1/4)
+
+=== EXPERIMENT 2: SURUYE UYUM (16 Agents x 50 gen x 3,000 ep = 2,400,000 ep) ===
+  [Gen  0] Best= 0 | Train: 4/4=  0.0% >=3/4=  0.0% Slot=  0.0% | Held-Out(384): 4/4=  0.0% >=3/4=  0.0% Slot=  0.0% | E=50.0 D=0 | elapsed=13.1s
+  [Gen 10] Best=12 | Train: 4/4=  2.7% >=3/4= 24.0% Slot= 51.8% | Held-Out(384): 4/4=  2.9% >=3/4= 23.2% Slot= 51.8% | E=28.0 D=3052 | elapsed=21.5s
+  [Gen 25] Best= 9 | Train: 4/4= 20.8% >=3/4= 66.8% Slot= 70.2% | Held-Out(384): 4/4= 20.8% >=3/4= 66.7% Slot= 70.2% | E=87.5 D=5087 | elapsed=34.9s
+  [Gen 40] Best= 0 | Train: 4/4= 20.8% >=3/4= 66.7% Slot= 70.1% | Held-Out(384): 4/4= 20.8% >=3/4= 66.7% Slot= 69.9% | E=91.0 D=6048 | elapsed=49.3s
+  [Gen 50] Best= 4 | Train: 4/4= 20.8% >=3/4= 66.7% Slot= 70.0% | Held-Out(384): 4/4= 20.8% >=3/4= 66.7% Slot= 69.9% | E=99.5 D=5983 | elapsed=59.5s
+  [Order Sensitivity Held-Out(384)] Normal 4/4=20.8% vs Reversed(w3 w2 w1 w0) 4/4=0.0% | LIF spikes=62467545
+  [20 Verbatim 4-Word Turkish Utterances on UNSEEN Held-Out Situations]:
+    yemek sol yakın kaç        -> sağlar renk tedavi burada           -> su sol acil kaç             (2/4)
+    yemek geri uzak kaç         -> sağlar geri nedeniyle burada        -> su geri uzak kaç            (3/4)
+    yemek doğu acil kaç        -> sağlar roma tedavi burada           -> su doğu acil kaç           (3/4)
+    su sağ büyük yardım      -> sağlar geri yılın teslim          -> su geri büyük yardım      (3/4)
+    su kuzey küçük yardım    -> sağlar roma sahip teslim            -> su doğu küçük yardım    (3/4)
+    su batı sessiz yardım      -> sağlar piyasaya filmi teslim        -> su ileri sessiz yardım      (3/4)
+    tehlike geri yakın yardım  -> önemli geri nedeniyle teslim        -> sürü geri uzak yardım     (2/4)
+    tehlike doğu uzak yardım   -> önemli roma nedeniyle teslim        -> sürü doğu uzak yardım    (3/4)
+    sürü sağ acil bekle       -> önemli piyasaya tedavi bekle        -> sürü ileri acil bekle      (3/4)
+    sürü kuzey büyük bekle   -> önemli geri yılın bekle           -> sürü geri büyük bekle    (3/4)
+    sürü batı küçük bekle  -> önemli piyasaya sahip bekle         -> sürü ileri küçük bekle  (3/4)
+    ateş ileri sessiz gel       -> geliyor piyasaya filmi gel           -> ateş ileri sessiz gel       (4/4)
+    ateş doğu yakın bekle     -> geliyor roma tedavi bekle            -> ateş doğu acil bekle       (3/4)
+    fırtına sağ uzak gel      -> sağlar geri nedeniyle gel           -> su geri uzak gel             (2/4)
+    fırtına kuzey acil gel     -> sağlar piyasaya tedavi gel          -> su ileri acil gel            (2/4)
+    fırtına batı büyük gel  -> sağlar geri yılın gel             -> su geri büyük gel          (2/4)
+    yaralı ileri küçük kaç  -> ek piyasaya sahip burada             -> yaralı ileri küçük kaç  (4/4)
+    yaralı güney sessiz kaç   -> ek piyasaya filmi burada             -> yaralı ileri sessiz kaç    (3/4)
+    sığınak sağ yakın kaç  -> yol islam tl fotoğraf               -> sürü ? ? kaç              (1/4)
+    sığınak kuzey uzak kaç   -> sağlar geri nedeniyle burada        -> su geri uzak kaç            (2/4)
+[Saved] /kaggle/working/survivallang_v2.slx2 (OK, 430.7 KB)
+
+=== ALL DONE IN 59.6s ===
+Python wrapper total elapsed: 66.9s

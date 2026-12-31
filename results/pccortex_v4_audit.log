@@ -1,0 +1,98 @@
+=== KAGGLE HARDWARE CHECK (PC-CORTEX v4 — PCX4 CLEAN & BALANCED) ===
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz
+NUMA node0 CPU(s):                       0-3
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       891Mi        26Gi       1.2Mi       4.5Gi        30Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop2       20G  264K   20G   1% /kaggle/working
+overlay         8.0T  5.6T  2.5T  70% /
+C++17 PC-Cortex v4 (PCX4) compiled cleanly with -ffast-math -fopenmp!
+
+=== DOWNLOADING BALANCED TURKISH CONVERSATIONS ===
+  Loaded psych.jsonl: raw=26700 -> capped=6000
+  Loaded six_multi.json: +13772
+  Loaded odmow.json: +1854
+  Loaded aya_dataset (Turkish): +739
+
+=== DOWNLOADING TURKISH Q&A ===
+  Loaded tr_alpaca.json: +19431
+  Loaded merve_instr.csv: +21254
+  Loaded OpenOrca-tr (question-turkish->response-turkish): +8014
+
+=== DOWNLOADING TURKISH WIKIPEDIA (800K PROSE + 100K DEFS) ===
+Wikipedia ready: 800000 prose + 100000 concept defs
+
+=== STREAMING TURKISH FINEWEB-2 (600K CLEAN SENTS) ===
+FineWeb-2 ready: 600000 prose sentences
+
+=== RUNNING 4-CORE OPENMP PC-CORTEX v4 TRAINING & 4 AUDITS ===
+OpenMP threads: 4
+[Loaded] chat=16014 | qa=48699 | wiki_defs=100000 | prose=1400000 | total_pairs=164713 | raw_vocab=759764 | chat_vocab=89781
+[Vocab] V=49152 (clean chat-first=21066) | N_SEM=512 | N_DG=4096 (k=96) | SUB=16384 | elapsed=11.7s
+[Smoothed PPMI & p_eos] seqs=1655071 | total_tokens=15260590 | total_eos=1655071 | elapsed=36.4s
+[Stage A Complete] L2/3 concepts + 16384-bucket 3/4-gram W_sub | elapsed=49.8s
+[Pairs Encoded] NP=163288 | elapsed=109.6s
+  [DG W_trans ep 1/5] Mean PE=0.7663 | elapsed=121.6s
+  [DG W_trans ep 2/5] Mean PE=0.7492 | elapsed=133.4s
+  [DG W_trans ep 3/5] Mean PE=0.7394 | elapsed=145.3s
+  [DG W_trans ep 4/5] Mean PE=0.7297 | elapsed=150.6s
+  [DG W_trans ep 5/5] Mean PE=0.7255 | elapsed=156.0s
+  [Broca W_syn ep 1/2] NS=563288 | elapsed=165.9s
+  [Broca W_syn ep 2/2] NS=563288 | elapsed=175.1s
+  [Broca W_goal ep 1/3 (full normalized DG)] elapsed=182.0s
+  [Broca W_goal ep 2/3 (full normalized DG)] elapsed=188.6s
+  [Broca W_goal ep 3/3 (full normalized DG)] elapsed=195.2s
+
+[Audit 1] Zero-Drive 50 ticks: 0 spikes [PASS]
+
+[Audit 2] L2/3 DISTRIBUTED CONCEPT SPACE + 3/4-GRAM OOV TEST
+  ankara       [KNOWN]: bursa(0.83) eskişehir(0.80) kocaeli(0.80) adana(0.79) kayseri(0.79) antalya(0.78) 
+  istanbul     [KNOWN]: üniversitesi(0.86) boğaziçi(0.84) hacettepe(0.83) hukuk(0.81) iktisat(0.79) bilkent(0.78) 
+  güneş      [KNOWN]: ışığı(0.86) tutulması(0.81) sistemindeki(0.80) panelleri(0.74) kremi(0.74) rüzgar(0.74) 
+  bilgisayar   [KNOWN]: dizüstü(0.85) tasarım(0.79) malzeme(0.78) elektronik(0.78) özel(0.78) kütüphane(0.78) 
+  üzgün      [KNOWN]: mutlu(0.65) mutsuz(0.62) yorgun(0.58) heyecanlı(0.57) gerçekten(0.56) neşeli(0.54) 
+  kedi         [KNOWN]: köpek(0.91) maması(0.79) ırkı(0.73) tavşan(0.72) ırkıdır(0.71) yavru(0.70) 
+  naber        [KNOWN]: deyin(0.79) şifresiyle(0.77) slm(0.77) girdiğiniz(0.75) goriller(0.74) ekl(0.74) 
+  karnım      [OOV-SUBWORD]: içlerindeki(0.77) ruhlar(0.75) uçarken(0.74) bulunmadığından(0.74) yatar(0.74) yumurtalarını(0.74) 
+  kurucun      [OOV-SUBWORD]: yönetir(0.64) kasların(0.62) öğretisi(0.62) düşüncelerinin(0.61) kaçınma(0.61) dokulara(0.61) 
+
+[Audit 3] ZERO-OVERLAP HELD-OUT (500 unseen): SemCos=0.217 | Word F1=5.5% | Verbatim Novelty=99.6% | Avg Len=4.6 | Avg MotorOps=895
+[Saved] /kaggle/working/pccortex_v4.pcx4 (OK, 166.22 MB)
+
+--- [Audit 4] VERBATIM 16-PROMPT SYNTHESIS PROBE (ZERO Q->A LOOKUP!) ---
+  Sen  > selam
+  PCX4 > nasılsın ispanyolcadır nasılsınız neyim açım iyiyim heyecanlıydım dışarısı memnunsunuz hissediyorsan ne bir cümle (goal=0.61, spk=200, oov=0, NOVEL)
+  Sen  > naber
+  PCX4 > becerilerimi struct yeteneğim anım açım neyim iyiyim heyecanlıydım sensei naber nasılsınız nasılsın ispanyolcadır rumencedir fincedir rusçadır (goal=0.45, spk=222, oov=0, NOVEL)
+  Sen  > sen kimsin
+  PCX4 > nöro hatam neyim açım öğrenciyim bir cümle ve (goal=0.65, spk=116, oov=0, NOVEL)
+  Sen  > ankara neresi
+  PCX4 > mısırnin hindistannin ıngilterenin ıtalyanin amerikanin başkenti bulunan yer alan bir şehirdir (goal=0.61, spk=172, oov=0, NOVEL)
+  Sen  > karaman neresi
+  PCX4 > bağlı rayonunun merkezi olan şehirdir (goal=0.67, spk=78, oov=0, NOVEL)
+  Sen  > istanbul neresi
+  PCX4 > bulunan bir şehirdir (goal=0.66, spk=61, oov=0, NOVEL)
+  Sen  > türkiye nedir
+  PCX4 > bir veya ve en büyük (goal=0.64, spk=84, oov=0, NOVEL)
+  Sen  > bilgisayar nedir
+  PCX4 > bir ve veya (goal=0.62, spk=49, oov=0, NOVEL)
+  Sen  > canım sıkkın
+  PCX4 > bir cümle için çok üzgündü heyecanlandırıyor hatam neyim açım sandviçleri yavaştı haklısın iyiyim heyecanlıydım memnunsunuz hissediyorsan (goal=0.61, spk=243, oov=0, NOVEL)
+  Sen  > güneş nedir
+  PCX4 > bir veya ve (goal=0.65, spk=37, oov=0, NOVEL)
+  Sen  > kuantum mekaniği
+  PCX4 > bir veya ve (goal=0.85, spk=57, oov=0, NOVEL)
+  Sen  > karnım ağrıyor
+  PCX4 > bağlı bir bulunan veya ve türk (goal=0.46, spk=92, oov=1, NOVEL)
+  Sen  > araba almak istiyorum
+  PCX4 > bir cümle struct gezegenimizi otomatikleştirmek için ve (goal=0.81, spk=101, oov=0, NOVEL)
+  Sen  > uyku düzenim bozuldu
+  PCX4 > bir cümle ve (goal=0.66, spk=45, oov=0, NOVEL)
+  Sen  > kahve içelim mi
+  PCX4 > bir cümle ve (goal=0.77, spk=48, oov=0, NOVEL)
+  Sen  > teşekkür ederim
+  PCX4 > bir cümle anım heyecanlıydım olabildiysem memnunsunuz hissediyorsan ne zaman her için struct gezegenimizi rica ederim iyiyim (goal=0.71, spk=228, oov=0, NOVEL)
+
+=== ALL DONE IN 508.0s ===
